@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 
 const { number } = defineProps({
   number: {
@@ -7,11 +7,15 @@ const { number } = defineProps({
   }
 })
 
-const numberToRender = computed(() => Math.max(number, 10))
+watch(() => number, async (oldVal, newVal) => {
+  if (oldVal === 12) alert('got 12')
+})
+
+const fontSize = computed(() => Math.max(number, 10))
 </script>
 
 <template>
   <p>
-    <b :style="{fontSize: `${numberToRender}px`}">{{ number }}</b>
+    <b :style="{fontSize: `${fontSize}px`}">{{ number }}</b>
   </p>
 </template>
