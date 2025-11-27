@@ -1,12 +1,13 @@
 <script setup>
+import { computed } from 'vue'
+
 const { number } = defineProps({
   number: {
     type: Number,
-    default: 0,
   }
 })
 
-const numberToRender = Math.max(number, 10)
+const numberToRender = computed(() => Math.max(number, 10))
 </script>
 
 <template>
