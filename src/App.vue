@@ -1,16 +1,17 @@
 <script setup>
+import { ref } from 'vue';
 import Number from './components/Number.vue';
 
-
+const count = ref(0)
 </script>
 
 <template>
   <main class="main cont">
-    <Number />
-    <p>
-      <button type="button">+</button>
+    <Number :number="count" />
+    <p class="panel">
+      <button @click="count++" type="button">+</button>
       &nbsp;
-      <button type="button">-</button>
+      <button @click="count--" type="button">-</button>
     </p>
   </main>
 </template>

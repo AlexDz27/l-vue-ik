@@ -1,4 +1,4 @@
-.t-1 {
-  background-color: black;
-  color: white;
+.panel {
+  position: absolute;
+  top: 6rem;
 }
