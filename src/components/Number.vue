@@ -6,9 +6,13 @@ const { number } = defineProps({
     type: Number,
   }
 })
+const emit = defineEmits(['gotTwelve'])
 
 watch(() => number, async (oldVal, newVal) => {
-  if (oldVal === 12) alert('got 12')
+  if (oldVal === 12) {
+    emit('gotTwelve')
+    alert('got 12')
+  }
 })
 
 const fontSize = computed(() => Math.max(number, 10))
