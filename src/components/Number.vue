@@ -6,11 +6,11 @@ const { number } = defineProps({
     type: Number,
   }
 })
-const emit = defineEmits(['gotTwelve'])
+const emit = defineEmits(['onTwelve'])
 
 watch(() => number, async (oldVal, newVal) => {
   if (oldVal === 12) {
-    emit('gotTwelve')
+    emit('onTwelve')
     alert('got 12')
   }
 })

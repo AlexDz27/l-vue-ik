@@ -1,5 +1,5 @@
 <script setup>
-// TODO: emit; несколько ф-ций в onclick
+// TODO: несколько ф-ций в onclick
 import { ref } from 'vue';
 import Number from './components/Number.vue';
 
@@ -9,7 +9,7 @@ const showNewComponent = ref(false)
 
 <template>
   <main class="main cont">
-    <Number @gotTwelve="showNewComponent = true" :number="count" />
+    <Number @onTwelve="showNewComponent = true" :number="count" />
     <p class="panel">
       <button @click="count++" type="button">+</button>
       &nbsp;
