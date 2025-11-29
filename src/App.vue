@@ -1,5 +1,6 @@
-<script setup lang="ts">
-import { computed, watch, ref } from 'vue'
+<script setup>
+import { ref } from 'vue'
+import Card from './components/Card.vue'
 
 const symbols = [
   {
@@ -47,118 +48,10 @@ const symbols = [
     image:
       "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZmlsbD0iIzJlY2M3MSIgZD0iTTI3LDIyYy0xLDEtMSwxLTIsMmMtMSwxLTMsMi01LDJjLTIsMC0zLDAtNSwwYy0yLDAtNCwtMS01LC0yYy0xLC0xLTIsLTEtMiwtMmMtMSwtMSwtMiwtMywtMiwtNGMtMSwtMiwwLC0zLDAsLTVjMCwtMiwxLC00LDIsLTVjMCwtMSwxLC0yLDIsLTJjMSwtMSwzLC0yLDUsLTJjMiwwLDMsMCw1LDBjMiwwLDQsMSw1LDJjMSwwLDIsMSwyLDJjMSwxLDIsMywyLDVjMCwyLDEsMyxwLDVjMCwxLC0xLDMsLTIsMXoiLz48cGF0aCBmaWxsPSIjZTc0YzNjIiBkPSJNMjYsMjBjLTEsMC0yLDEtMywxYy0xLDEtMiwxLTQsMWMtMSwwLTIsMC0zLDBjLTIsMC0zLDAtNCwtMWMtMSwwLTIsLTEsLTMsLTFjLTEsLTEsLTEsLTIsLTIsLTNjMCwtMSwwLC0yLDAsLTNjMCwtMSwxLC0yLDIsLTNjMCwtMSwyLC0xLDMsLTFjMSwtMSwyLC0xLDQsLTFjMSwwLDIsMCwzLDBjMiwwLDMsMCw0LDFjMSwwLDIsMCwzLDFjMSwxLDEsMiwyLDNjMCwxLDAsMiwwLDNjMCwxLC0xLDIsLTIsM3oiLz48cGF0aCBmaWxsPSIjMzQ5OGRiIiBkPSJNMTIsMTNjMCwwLDEsMCwxLDBjMCwwLDAsMSwwLDFjMCwwLC0xLDAsLTEsMGMwLDAsMCwtMSwwLC0xeiIvPjxwYXRoIGZpbGw9IiMzNDk4ZGIiIGQ9Ik0xOCwxM2MwLDAsMSwwLDEsMGMwLDAsMCwxLDAsMWMwLDAsLTEsMCwtMSwwYzAsMCwwLC0xLDAsLTF6Ii8+PHBhdGggZmlsbD0iIzM0OThkYiIgZD0iTTIyLDE1YzAsMCwxLDAsMSwwYzAsMCwwLDEsMCwxYzAsMCwtMSwwLC0xLDBjMCwwLDAsLTEsMCwtMXoiLz48cGF0aCBmaWxsPSIjMzQ5OGRiIiBkPSJNMjAsMThjMCwwLDEsMCwxLDBjMCwwLDAsMSwwLDFjMCwwLC0xLDAsLTEsMGMwLDAsMCwtMSwwLC0xeiIvPjxwYXRoIGZpbGw9IiMzNDk4ZGIiIGQ9Ik0xNiwxOGMwLDAsMSwwLDEsMGMwLDAsMCwxLDAsMWMwLDAsLTEsMCwtMSwwYzAsMCwwLC0xLDAsLTF6Ii8+PHBhdGggZmlsbD0iIzM0OThkYiIgZD0iTTEyLDE4YzAsMCwxLDAsMSwwYzAsMCwwLDEsMCwxYzAsMCwtMSwwLC0xLDBjMCwwLDAsLTEsMCwtMXoiLz48cGF0aCBmaWxsPSIjMzQ5OGRiIiBkPSJNMTAsMTVjMCwwLDEsMCwxLDBjMCwwLDAsMSwwLDFjMCwwLC0xLDAsLTEsMGMwLDAsMCwtMSwwLC0xeiIvPjxwYXRoIGZpbGw9IiMzNDk4ZGIiIGQ9Ik0xNSwxNWMwLDAsMSwwLDEsMGMwLDAsMCwxLDAsMWMwLDAsLTEsMCwtMSwwYzAsMCwwLC0xLDAsLTF6Ii8+PHBhdGggZmlsbD0iIzM0OThkYiIgZD0iTTE0LDIxYzAsMCwxLDAsMSwwYzAsMCwwLDEsMCwxYzAsMCwtMSwwLC0xLDBjMCwwLDAsLTEsMCwtMXoiLz48cGF0aCBmaWxsPSIjMzQ5OGRiIiBkPSJNMTgsMjFjMCwwLDEsMCwxLDBjMCwwLDAsMSwwLDFjMCwwLC0xLDAsLTEsMGMwLDAsMCwtMSwwLC0xeiIvPjwvc3ZnPg==",
   },
-];
+]
 
-// Variables
-const cards = ref([]);
-const firstCard = ref(null);
-const secondCard = ref(null);
-const disableCards = ref(false);
-const moves = ref(0);
-const matches = ref(0);
-const totalPairs = ref(symbols.length);
-const isGameWon = computed(() => matches.value === totalPairs.value);
-
-// Initialize game
-const initializeGame = () => {
-  // Create pairs of cards
-  const cardPairs = [...symbols, ...symbols].map((symbol, index) => ({
-    id: index,
-    name: symbol.name,
-    image: symbol.image,
-    flipped: false,
-    matched: false,
-  }));
-
-  // Shuffle cards
-  cards.value = shuffleCards(cardPairs);
-};
-
-// Shuffle cards using Fisher-Yates algorithm
-const shuffleCards = (array) => {
-  const result = [...array];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-};
-
-// Handle card flip
-const flipCard = (index) => {
-  const card = cards.value[index];
-
-  // Prevent flipping already matched or flipped cards
-  if (card.flipped || card.matched) return;
-
-  // Flip the card
-  card.flipped = true;
-
-  // Logic for checking matches
-  if (firstCard.value === null) {
-    // First card flipped
-    firstCard.value = index;
-  } else if (secondCard.value === null && index !== firstCard.value) {
-    // Second card flipped
-    secondCard.value = index;
-    moves.value++;
-
-    // Check for match
-    checkForMatch();
-  }
-};
-
-// Check if two flipped cards match
-const checkForMatch = () => {
-  const card1 = cards.value[firstCard.value];
-  const card2 = cards.value[secondCard.value];
-
-  if (card1.name === card2.name) {
-    // Cards match
-    card1.matched = true;
-    card2.matched = true;
-    matches.value++;
-    resetSelection();
-  } else {
-    // Cards don't match - flip them back
-    disableCards.value = true;
-    setTimeout(() => {
-      card1.flipped = false;
-      card2.flipped = false;
-      resetSelection();
-    }, 1000);
-  }
-};
-
-// Reset card selection
-const resetSelection = () => {
-  firstCard.value = null;
-  secondCard.value = null;
-  disableCards.value = false;
-};
-
-// Reset game
-const resetGame = () => {
-  moves.value = 0;
-  matches.value = 0;
-  firstCard.value = null;
-  secondCard.value = null;
-  disableCards.value = false;
-
-  // Reset all cards
-  cards.value.forEach((card) => {
-    card.flipped = false;
-    card.matched = false;
-  });
-
-  // Re-shuffle cards
-  setTimeout(() => {
-    cards.value = shuffleCards(cards.value);
-  }, 300);
-};
-
-// Initialize game on component creation
-initializeGame();
+const moves = ref(0)
+const win = ref(false)
 </script>
 
 <template>
@@ -167,30 +60,16 @@ initializeGame();
 
     <div class="game-info">
       <div>Moves: {{ moves }}</div>
-      <div>Matches: {{ matches }} / {{ totalPairs }}</div>
+      <div>Matches: </div>
     </div>
 
     <div class="board">
-      <div
-        v-for="(card, index) in cards"
-        :key="index"
-        class="card"
-        :class="{ flipped: card.flipped, matched: card.matched }"
-        @click="flipCard(index)"
-        :style="{ pointerEvents: disableCards ? 'none' : 'auto' }"
-      >
-        <div class="card-inner">
-          <div class="card-face card-back"></div>
-          <div class="card-face card-front">
-            <img :src="card.image" :alt="card.name" />
-          </div>
-        </div>
-      </div>
+      <Card v-for="symbol in symbols" :symbol />
     </div>
 
-    <button @click="resetGame">New Game</button>
+    <button>New Game</button>
 
-    <div v-if="isGameWon" class="win-message">
+    <div v-if="win" class="win-message">
       Congratulations! You won in {{ moves }} moves!
     </div>
   </div>
