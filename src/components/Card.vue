@@ -1,11 +1,11 @@
 <script setup>
-const { symbol } = defineProps(['symbol'])
+const { card } = defineProps(['card'])
 
-const { name, image } = symbol
+const { name, image } = card
 </script>
 
 <template>
-  <div class="card flipped">
+  <div class="card">
     <div class="card-inner">
       <div class="card-face card-back"></div>
       <div class="card-face card-front">

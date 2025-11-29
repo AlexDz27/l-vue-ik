@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import Card from './components/Card.vue'
+import { shuffle } from 'lodash'
 
 const symbols = [
   {
@@ -55,11 +56,12 @@ function makeCards(symbols) {
   console.log(symbolsCloned)
 
   // shuffle symbols
-  // const symbolsClonedShuffled = 
+  const symbolsClonedShuffled = shuffle(symbolsCloned)
 
-  // return symbolsClonedShuffled
+  return symbolsClonedShuffled
 }
 const cards = makeCards(symbols)
+console.log(cards)
 
 const moves = ref(0)
 const win = ref(false)
@@ -75,7 +77,7 @@ const win = ref(false)
     </div>
 
     <div class="board">
-      <Card v-for="symbol in symbols" :symbol />
+      <Card v-for="card in cards" :card />
     </div>
 
     <button>New Game</button>
