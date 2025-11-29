@@ -51,20 +51,26 @@ const symbols = [
   },
 ]
 function makeCards(symbols) {
-  // clone each symbol
-  const symbolsCloned = symbols.flatMap(s => [s, s])
-  console.log(symbolsCloned)
+  // make Card object
+  const cardsRaw = symbols.map(s => ({...s, flipped: false}))
+  // clone each card to make respective pair
+  const cardsRawCloned = cardsRaw.flatMap(c => [c, c])
 
-  // shuffle symbols
-  const symbolsClonedShuffled = shuffle(symbolsCloned)
+  // shuffle the cards
+  const cards = shuffle(cardsRawCloned)
 
-  return symbolsClonedShuffled
+  return cards
 }
 const cards = makeCards(symbols)
-console.log(cards)
 
 const moves = ref(0)
 const win = ref(false)
+
+// TODO: place somewhere else?
+// TODO: PASS THE CARD HERE SO THAT I COULD ACCESS IT
+function flipCard() {
+  console.log(11)
+}
 </script>
 
 <template>
@@ -77,7 +83,11 @@ const win = ref(false)
     </div>
 
     <div class="board">
-      <Card v-for="card in cards" :card />
+      <Card
+        v-for="card in cards"
+        :card
+        @click="flipCard"
+      />
     </div>
 
     <button>New Game</button>
