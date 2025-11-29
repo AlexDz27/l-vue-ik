@@ -1,5 +1,5 @@
-<script setup>
-import { computed, ref } from 'vue'
+<script setup lang="ts">
+import { computed, watch, ref } from 'vue'
 
 const symbols = [
   {
@@ -49,11 +49,120 @@ const symbols = [
   },
 ];
 
+// Variables
+const cards = ref([]);
+const firstCard = ref(null);
+const secondCard = ref(null);
+const disableCards = ref(false);
+const moves = ref(0);
+const matches = ref(0);
+const totalPairs = ref(symbols.length);
+const isGameWon = computed(() => matches.value === totalPairs.value);
 
+// Initialize game
+const initializeGame = () => {
+  // Create pairs of cards
+  const cardPairs = [...symbols, ...symbols].map((symbol, index) => ({
+    id: index,
+    name: symbol.name,
+    image: symbol.image,
+    flipped: false,
+    matched: false,
+  }));
+
+  // Shuffle cards
+  cards.value = shuffleCards(cardPairs);
+};
+
+// Shuffle cards using Fisher-Yates algorithm
+const shuffleCards = (array) => {
+  const result = [...array];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+};
+
+// Handle card flip
+const flipCard = (index) => {
+  const card = cards.value[index];
+
+  // Prevent flipping already matched or flipped cards
+  if (card.flipped || card.matched) return;
+
+  // Flip the card
+  card.flipped = true;
+
+  // Logic for checking matches
+  if (firstCard.value === null) {
+    // First card flipped
+    firstCard.value = index;
+  } else if (secondCard.value === null && index !== firstCard.value) {
+    // Second card flipped
+    secondCard.value = index;
+    moves.value++;
+
+    // Check for match
+    checkForMatch();
+  }
+};
+
+// Check if two flipped cards match
+const checkForMatch = () => {
+  const card1 = cards.value[firstCard.value];
+  const card2 = cards.value[secondCard.value];
+
+  if (card1.name === card2.name) {
+    // Cards match
+    card1.matched = true;
+    card2.matched = true;
+    matches.value++;
+    resetSelection();
+  } else {
+    // Cards don't match - flip them back
+    disableCards.value = true;
+    setTimeout(() => {
+      card1.flipped = false;
+      card2.flipped = false;
+      resetSelection();
+    }, 1000);
+  }
+};
+
+// Reset card selection
+const resetSelection = () => {
+  firstCard.value = null;
+  secondCard.value = null;
+  disableCards.value = false;
+};
+
+// Reset game
+const resetGame = () => {
+  moves.value = 0;
+  matches.value = 0;
+  firstCard.value = null;
+  secondCard.value = null;
+  disableCards.value = false;
+
+  // Reset all cards
+  cards.value.forEach((card) => {
+    card.flipped = false;
+    card.matched = false;
+  });
+
+  // Re-shuffle cards
+  setTimeout(() => {
+    cards.value = shuffleCards(cards.value);
+  }, 300);
+};
+
+// Initialize game on component creation
+initializeGame();
 </script>
 
 <template>
-  <main class="main cont">
+  <div id="app">
     <h1>Memory Game</h1>
 
     <div class="game-info">
@@ -84,11 +193,38 @@ const symbols = [
     <div v-if="isGameWon" class="win-message">
       Congratulations! You won in {{ moves }} moves!
     </div>
-  </main>
+  </div>
 </template>
 
 <style>
-.game-info {
+* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f4f7f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        padding: 20px;
+      }
+
+      #app {
+        width: 100%;
+        max-width: 800px;
+        text-align: center;
+      }
+
+      h1 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+      }
+
+      .game-info {
         margin-bottom: 20px;
         display: flex;
         justify-content: space-between;
