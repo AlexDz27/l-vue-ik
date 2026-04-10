@@ -70,31 +70,33 @@ const win = ref(false)
 // TODO: PASS THE CARD HERE SO THAT I COULD ACCESS IT
 function flipCard() {
   console.log(11)
+
+  moves.value++
+
+  
 }
 </script>
 
 <template>
-  <div id="app">
-    <h1>Memory Game</h1>
+  <h1>Memory Game</h1>
 
-    <div class="game-info">
-      <div>Moves: {{ moves }}</div>
-      <div>Matches: </div>
-    </div>
+  <div class="game-info">
+    <div>Moves: {{ moves }}</div>
+    <div>Matches: </div>
+  </div>
 
-    <div class="board">
-      <Card
-        v-for="card in cards"
-        :card
-        @click="flipCard"
-      />
-    </div>
+  <div class="board">
+    <Card
+      v-for="card in cards"
+      :card
+      @click="flipCard"
+    />
+  </div>
 
-    <button>New Game</button>
+  <button>New Game</button>
 
-    <div v-if="win" class="win-message">
-      Congratulations! You won in {{ moves }} moves!
-    </div>
+  <div v-if="win" class="win-message">
+    Congratulations! You won in {{ moves }} moves!
   </div>
 </template>
 

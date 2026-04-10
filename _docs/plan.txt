@@ -1,0 +1,12 @@
+Move
+  - Flip one, then another
+      CSS classes)
+  - increment moves
+  - same?
+    :+ update Matches; leave the cards as flipped
+    :- flip the cards again
+
+  - unable to flip while flipping animation on second finishes
+
+Matches
+  ...
