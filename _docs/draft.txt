@@ -1,0 +1,3 @@
+Access (my):
+  - make it change state
+    - change its looks according to state

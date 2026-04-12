@@ -68,7 +68,7 @@ const win = ref(false)
 
 // TODO: place somewhere else?
 // TODO: PASS THE CARD HERE SO THAT I COULD ACCESS IT
-function flipCard() {
+function attemptMove() {
   console.log(11)
 
   moves.value++
@@ -89,7 +89,7 @@ function flipCard() {
     <Card
       v-for="card in cards"
       :card
-      @click="flipCard"
+      @click="attemptMove"
     />
   </div>
 
